@@ -49,6 +49,7 @@ import org.catrobat.catroid.content.bricks.UserDefinedBrick;
 import org.catrobat.catroid.content.bricks.WhenConditionBrick;
 import org.catrobat.catroid.content.eventids.EventId;
 import org.catrobat.catroid.embroidery.RunningStitch;
+import org.catrobat.catroid.embroidery.StartTatami;
 import org.catrobat.catroid.formulaeditor.Formula;
 import org.catrobat.catroid.formulaeditor.FormulaElement;
 import org.catrobat.catroid.formulaeditor.UserData;
@@ -95,6 +96,7 @@ public class Sprite implements Nameable, Serializable {
 	public transient PenConfiguration penConfiguration = new PenConfiguration();
 	public transient RunningStitch runningStitch = new RunningStitch();
 	public transient Plot plot = new Plot();
+	public transient StartTatami startTatami = new StartTatami();
 	private transient boolean convertToSprite = false;
 	private transient boolean convertToGroupItemSprite = false;
 	private transient Multimap<EventId, ScriptSequenceAction> idToEventThreadMap = LinkedHashMultimap.create();
@@ -346,6 +348,7 @@ public class Sprite implements Nameable, Serializable {
 		penConfiguration = new PenConfiguration();
 		plot = new Plot();
 		runningStitch = new RunningStitch();
+		startTatami = new StartTatami();
 	}
 
 	public void resetSprite() {
@@ -374,6 +377,7 @@ public class Sprite implements Nameable, Serializable {
 		penConfiguration = null;
 		plot = null;
 		runningStitch = null;
+		startTatami = null;
 	}
 
 	public void initConditionScriptTriggers() {
@@ -475,6 +479,7 @@ public class Sprite implements Nameable, Serializable {
 		convertedSprite.penConfiguration = penConfiguration;
 		convertedSprite.plot = plot;
 		convertedSprite.runningStitch = runningStitch;
+		convertedSprite.startTatami = startTatami;
 
 		convertedSprite.lookList = lookList;
 		convertedSprite.soundList = soundList;

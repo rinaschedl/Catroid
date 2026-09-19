@@ -40,6 +40,9 @@ public interface StitchPoint {
 	boolean isColorChangePoint();
 	void setRelativeCoordinatesToPreviousPoint(float previousX, float previousY);
 	boolean isConnectingPoint();
+	boolean isTatamiPoint();
+	boolean isTatamiStartPoint();
+	boolean isTatamiStopPoint();
 
 	boolean equals(Object object);
 	int hashCode();
