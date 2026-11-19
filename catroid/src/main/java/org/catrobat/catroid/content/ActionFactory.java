@@ -164,6 +164,7 @@ import org.catrobat.catroid.content.actions.StartCutAction;
 import org.catrobat.catroid.content.actions.StartEngraveAction;
 import org.catrobat.catroid.content.actions.StartListeningAction;
 import org.catrobat.catroid.content.actions.StartPlotAction;
+import org.catrobat.catroid.content.actions.StartTatamiContourAction;
 import org.catrobat.catroid.content.actions.StitchAction;
 import org.catrobat.catroid.content.actions.StopAllScriptsAction;
 import org.catrobat.catroid.content.actions.StopAllSoundsAction;
@@ -1227,6 +1228,12 @@ public class ActionFactory extends Actions {
 
 	public static Action createStopRunningStitchAction(Sprite sprite) {
 		StopRunningStitchAction action = Actions.action(StopRunningStitchAction.class);
+		action.setSprite(sprite);
+		return action;
+	}
+
+	public Action createStartTatamiContourAction(Sprite sprite) {
+		StartTatamiContourAction action = Actions.action(StartTatamiContourAction.class);
 		action.setSprite(sprite);
 		return action;
 	}

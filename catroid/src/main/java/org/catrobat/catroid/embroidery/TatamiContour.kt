@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,25 +20,42 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.catrobat.catroid.content.actions
 
-import android.graphics.PointF
-import com.badlogic.gdx.scenes.scene2d.actions.TemporalAction
+package org.catrobat.catroid.embroidery
+
 import org.catrobat.catroid.content.Sprite
 
-class StartTatamiAction : TemporalAction() {
-    private var sprite: Sprite? = null
+class TatamiContour(private var sprite: Sprite) {
 
-    override fun begin() {
-        super.begin()
-        sprite?.runningStitch!!.pause()
-        sprite.
+    private val coordinates: MutableList<Pair<Float, Float>> = mutableListOf()
+    private var isRunning: Boolean = false
+
+    fun update() {
+        if (isRunning) {
+            val currentX: Int = sprite.look.xInUserInterfaceDimensionUnit.toInt()
+            val currentY: Int = sprite.look.yInUserInterfaceDimensionUnit.toInt()
+            coordinates.add(Pair(currentX.toFloat(), currentY.toFloat()))
+        }
     }
 
-    override fun update(delta: Float) {
+    fun reset() {
+        isRunning = false
+        coordinates.clear()
     }
 
-    fun setSprite(sprite: Sprite?) {
+    fun start() {
+        isRunning = true
+    }
+
+    fun getCoordinates(): List<Pair<Float, Float>> {
+        return coordinates
+    }
+
+    fun getIsRunningStatus(): Boolean {
+        return isRunning
+    }
+
+    fun setSprit(sprite: Sprite) {
         this.sprite = sprite
     }
 }

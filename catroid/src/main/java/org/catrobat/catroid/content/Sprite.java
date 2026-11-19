@@ -50,6 +50,7 @@ import org.catrobat.catroid.content.bricks.WhenConditionBrick;
 import org.catrobat.catroid.content.eventids.EventId;
 import org.catrobat.catroid.embroidery.RunningStitch;
 import org.catrobat.catroid.embroidery.StartTatami;
+import org.catrobat.catroid.embroidery.TatamiContour;
 import org.catrobat.catroid.formulaeditor.Formula;
 import org.catrobat.catroid.formulaeditor.FormulaElement;
 import org.catrobat.catroid.formulaeditor.UserData;
@@ -103,6 +104,7 @@ public class Sprite implements Nameable, Serializable {
 	private transient Set<ConditionScriptTrigger> conditionScriptTriggers = new HashSet<>();
 	private transient List<Integer> usedTouchPointer = new ArrayList<>();
 	private transient Color embroideryThreadColor = Color.BLACK;
+	private transient TatamiContour tatamiContour = new TatamiContour(this);
 
 	@XStreamAsAttribute
 	private String name;
@@ -792,6 +794,10 @@ public class Sprite implements Nameable, Serializable {
 		sprite.look.copyTo(this.look);
 		this.myOriginal = sprite;
 		this.name = sprite.getName();
+	}
+
+	public TatamiContour getTatamiContour() {
+		return tatamiContour;
 	}
 
 	private void copyLooksAndSounds(Sprite sprite, Scene destinationScene,

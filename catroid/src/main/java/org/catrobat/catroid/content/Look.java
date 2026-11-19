@@ -329,6 +329,9 @@ public class Look extends Image {
 				&& !simultaneousMovementXY) {
 			sprite.runningStitch.update();
 		}
+		if (sprite != null && sprite.getTatamiContour() != null && !simultaneousMovementXY) {
+			sprite.getTatamiContour().update();
+		}
 	}
 
 	public void startThread(ScriptSequenceAction sequenceAction) {

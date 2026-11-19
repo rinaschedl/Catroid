@@ -22,43 +22,86 @@
  */
 package org.catrobat.catroid.test.content.actions
 
-import io.mockk.verify
+
+import com.badlogic.gdx.scenes.scene2d.actions.SequenceAction
+import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertTrue
 import org.catrobat.catroid.content.Look
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.embroidery.EmbroideryPatternManager
-import org.catrobat.catroid.embroidery.StitchCommand
-import org.catrobat.catroid.stage.StageActivity
-import org.catrobat.catroid.stage.StageListener
-import org.catrobat.catroid.test.StaticSingletonInitializer.Companion.initializeStaticSingletonMethods
+import org.catrobat.catroid.formulaeditor.Formula
+
 import org.junit.Before
 import org.junit.Test
 import org.mockito.Mockito
 
-class StartTatamiAction {
+class StartTatamiActionTest {
     private lateinit var sprite: Sprite
     private var spriteLook: Look? = null
     private var embroideryPatternManager: EmbroideryPatternManager? = null
 
     @Before
     fun setUp() {
-        initializeStaticSingletonMethods()
-        sprite = Mockito.mock<Sprite>(Sprite::class.java)
-        spriteLook = Mockito.mock<Look?>(Look::class.java)
+        sprite = Sprite("TestSprite")
+        sprite.resetSprite()
+
+        spriteLook = Mockito.mock((Look::class.java))
         sprite.look = spriteLook
-        embroideryPatternManager =
-            Mockito.mock<EmbroideryPatternManager?>(EmbroideryPatternManager::class.java)
-        StageActivity.stageListener = Mockito.mock<StageListener?>(StageListener::class.java)
-        StageActivity.stageListener.embroideryPatternManager = embroideryPatternManager
     }
 
     @Test
-    fun testStartTatamiActionAddsStartPoint() {
-        val action = StartTatamiAction()
-        action.setSprite(sprite)
-        action.begin()
-        verify(sprite.startTatami).activateTatamiStitching(sprite)
-        val commandCaptor = argumentCaptor<StitchCommand>()
-        verify(embroideryPatternManager).addStitchCommand(commandCaptor)
+    fun testIsEmptyAtStart() {
+        val tatamiContour = sprite.tatamiContour
+        val coordinates = tatamiContour.getCoordinates()
+        assertTrue(coordinates.isEmpty())
+    }
 
+    @Test
+    fun testStartTatamiContour() {
+        sprite.actionFactory.createStartTatamiContourAction(sprite).act(1f)
+
+        val tatamiContour = sprite.tatamiContour
+        val isRunning = tatamiContour.getIsRunningStatus()
+        assertTrue(isRunning)
+    }
+
+    @Test
+    fun testStartTatamiContourHasCoordinates() {
+        sprite.actionFactory.createStartTatamiContourAction(sprite).act(1f)
+
+        val tatamiContour = sprite.tatamiContour
+        val coordinates = tatamiContour.getCoordinates()
+        assertTrue(coordinates.isNotEmpty())
+    }
+
+    @Test
+    fun testStartTatamiContourHasStartCoordinates() {
+        sprite.actionFactory.createStartTatamiContourAction(sprite).act(1f)
+
+        val tatamiContour = sprite.tatamiContour
+        val coordinates = tatamiContour.getCoordinates()
+        val currentSpriteCoordinates = Pair(
+            sprite.look.xInUserInterfaceDimensionUnit,
+            sprite.look.yInUserInterfaceDimensionUnit
+        )
+        assertTrue(coordinates.size == 1)
+        assertTrue(coordinates[0].first == currentSpriteCoordinates.first)
+        assertTrue(coordinates[0].second == currentSpriteCoordinates.second)
+    }
+
+    @Test
+    fun testSimpleMovementHorizontal() {
+        sprite.actionFactory.createStartTatamiContourAction(sprite).act(1f)
+        sprite.actionFactory.createChangeXByNAction(
+            sprite,
+            SequenceAction(),
+            Formula(100)
+        ).act(1f)
+
+        val tatamiContour = sprite.tatamiContour
+        val coordinates = tatamiContour.getCoordinates()
+        val currentSpriteCoordinatesX = spriteLook!!.xInUserInterfaceDimensionUnit
+
+        assertEquals(100.0f, coordinates[1].first, 0.0f)
     }
 }
